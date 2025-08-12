@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Midnight Beast Card</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #0a0a0a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Space Mono", sans-serif;
+        padding: 2vh 2vw; /* Changed padding to be responsive */
+        overflow-x: hidden;
+      }
+
+      .card {
+        width: clamp(300px, 90vw, 400px); /* Responsive width */
+        height: clamp(380px, 80vh, 420px); /* Reduced height */
+        background: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(255, 255, 255, 0.02) 100%
+        );
+        border-radius: 24px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .image-container {
+        width: 100%;
+        height: 50%; /* Changed to percentage for better proportion */
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .car-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: contrast(1.1) saturate(1.2);
+      }
+
+      .content {
+        padding: clamp(16px, 4vh, 24px) clamp(20px, 4vw, 28px);
+        position: relative;
+        height: 50%; /* Added height */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .title {
+        font-size: clamp(20px, 4vw, 28px);
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px; /* Reduced margin */
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .description {
+        font-size: clamp(13px, 2vw, 15px);
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .card-shadow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 1vh 3vw;
+        }
+
+        .content {
+          padding: 16px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card" id="magneticCard">
+      <div class="card-shadow"></div>
+      <div class="image-container">
+        <img src="car.jpg" alt="Midnight Beast" class="car-image" />
+      </div>
+      <div class="content">
+        <h2 class="title">Midnight Beast</h2>
+        <p class="description">
+          Sleek, aggressive, and built for thrill-seekers. The Midnight Beast
+          blends raw power with sharp design, turning every night drive into an
+          unforgettable adrenaline rush.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const card = document.getElementById("magneticCard");
+      const shadow = card.querySelector(".card-shadow");
+
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (y - centerY) / 15;
+        const rotateY = (centerX - x) / 15;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+
+        shadow.style.boxShadow = `
+                ${(x - centerX) / 8}px ${
+          (y - centerY) / 8
+        }px 60px rgba(0, 0, 0, 0.4),
+                0 20px 40px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1)
+            `;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform =
+          "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+        shadow.style.boxShadow = `
+                0 4px 20px rgba(0, 0, 0, 0.3),
+                0 1px 3px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1)
+            `;
+      });
+    </script>
+  </body>
+</html>
