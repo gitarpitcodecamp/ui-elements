@@ -3,30 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animate CSS website</title>
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-  />
+    <title>Animation Showcase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <style>
+        :root {
+            --primary-color: #0a0090;
+            --secondary-color: #7b0080;
+            --text-color: #ffffff;
+            --button-hover: #9500ff;
+        }
+
         body {
             display: flex;
+            flex-direction: column;
+            gap: 2rem;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: linear-gradient(135deg, #0a0090 0%, #7b0080 100%);
-            color: white;
-            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .text-container:hover {
+            transform: translateY(-5px);
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin: 0;
             text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
+        .animate-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .animate-btn:hover {
+            background: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .animate-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+                gap: 1.5rem;
+            }
+
+            .text-container {
+                padding: 1.5rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1 class="animate__animated animate__heartBeat">TEXT Animation</h1>
+    <div class="text-container">
+        <h1 id="text1" class="animate__animated">Stunning</h1>
+        <button class="animate-btn" onclick="animateText('text1', 'animate__bounce')">Bounce</button>
+    </div>
+
+    <div class="text-container">
+        <h1 id="text2" class="animate__animated">Creative</h1>
+        <button class="animate-btn" onclick="animateText('text2', 'animate__shakeY')">Shake</button>
+    </div>
+
+    <div class="text-container">
+        <h1 id="text3" class="animate__animated">Dynamic</h1>
+        <button class="animate-btn" onclick="animateText('text3', 'animate__rubberBand')">Rubber Band</button>
+    </div>
+
+    <div class="text-container">
+        <h1 id="text4" class="animate__animated">Elegant</h1>
+        <button class="animate-btn" onclick="animateText('text4', 'animate__flip')">Flip</button>
+    </div>
+
+    <div class="text-container">
+        <h1 id="text5" class="animate__animated">Smooth</h1>
+        <button class="animate-btn" onclick="animateText('text5', 'animate__pulse')">Pulse</button>
+    </div>
+
+    <div class="text-container">
+        <h1 id="text6" class="animate__animated">Perfect</h1>
+        <button class="animate-btn" onclick="animateText('text6', 'animate__tada')">Tada</button>
+    </div>
+
+    <h1 class="animate__animated animate__zoomOutDown"> Demo Text </h1>
+
+    <script>
+        function animateText(elementId, animationClass) {
+            const element = document.getElementById(elementId);
+            element.classList.remove(animationClass);
+            
+            // Trigger reflow to restart animation
+            void element.offsetWidth;
+            // (function(){ element.offsetWidth; })();
+            element.classList.add(animationClass);
+        }
+    </script>
 </body>
 </html>
+
+<!-- Why reading offsetWidth forces a reflow: -->
+
+<!-- What Happens When We Read It? 🤔
+When you access offsetWidth:
+
+Browser must calculate layout
+Forces a "reflow" (recalculation of element positions)
+Returns the actual pixel value -->
+
+<!-- Without reading offsetWidth: Changes happen too fast
+Browser optimizes and combines the class changes
+Result: Animation doesn't restart
+Reading offsetWidth forces browser to "stop and think" -->
